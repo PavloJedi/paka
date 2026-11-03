@@ -1,0 +1,28 @@
+import Framework7 from 'framework7/lite'
+import Actions from 'framework7/components/actions'
+import Dialog from 'framework7/components/dialog'
+import Popover from 'framework7/components/popover'
+import Popup from 'framework7/components/popup'
+import Preloader from 'framework7/components/preloader'
+import Sheet from 'framework7/components/sheet'
+import Sortable from 'framework7/components/sortable'
+import Swipeout from 'framework7/components/swipeout'
+import Framework7React from 'framework7-react'
+import { createRoot } from 'react-dom/client'
+import 'framework7/css'
+import 'framework7/components/actions/css'
+import 'framework7/components/dialog/css'
+import 'framework7/components/popover/css'
+import 'framework7/components/popup/css'
+import 'framework7/components/preloader/css'
+import 'framework7/components/sheet/css'
+import 'framework7/components/sortable/css'
+import 'framework7/components/swipeout/css'
+import 'framework7/components/toggle/css'
+import 'framework7-icons/css/framework7-icons.css'
+import './styles.css'
+import { App } from './App'
+
+Framework7.use([Actions, Dialog, Popover, Popup, Preloader, Sheet, Sortable, Swipeout, Framework7React])
+
+createRoot(document.getElementById('root')!).render(<App />)
