@@ -32,7 +32,7 @@ export function YesNoPage() {
     timer.current = window.setTimeout(() => {
       if (generation.current !== id) return
       setAnimated(!reduceMotion())
-      yesNoResults.append([yesNoText(nextResult)])
+      yesNoResults.prepend([yesNoText(nextResult)])
       setIsGenerating(false)
       refresh()
     }, 350)
@@ -45,7 +45,7 @@ export function YesNoPage() {
         variant="yesno"
         busy={false}
         dimmed={isGenerating && !reduceMotion() ? 0.5 : null}
-        result={<ResultCard values={yesNoResults.values} placeholder="" animateAppend={animated} />}
+        result={<ResultCard values={yesNoResults.values} placeholder="" scrollsToTopOnNewResults animateNew={animated} />}
         dock={
           <div className="dock-stack">
             <div className="dock-divider" />

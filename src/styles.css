@@ -320,8 +320,10 @@ input {
   display: flex;
   align-items: center;
   justify-content: center;
+  box-sizing: border-box;
   min-width: 0;
   min-height: 92px;
+  padding: 0 10px;
   border-radius: 12px;
   background: var(--secondary-bg);
 }

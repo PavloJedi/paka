@@ -3,6 +3,7 @@ import { useRef, useState } from 'react'
 import { openMenu } from './dialogs'
 import { Glyph } from './Glyph'
 import { Portal } from './Portal'
+import { useReplaceOnFocus } from './useReplaceOnFocus'
 
 export function CountPicker({
   selection,
@@ -20,6 +21,7 @@ export function CountPicker({
   const [sheetOpened, setSheetOpened] = useState(false)
   const input = useRef<HTMLInputElement>(null)
   const keyboardProxy = useRef<HTMLInputElement>(null)
+  const customField = useReplaceOnFocus(customCount, onCustomCountChange)
 
   const openCustom = () => {
     keyboardProxy.current?.focus()
@@ -72,8 +74,7 @@ export function CountPicker({
                 type="text"
                 inputMode="numeric"
                 placeholder="Amount (1–100)"
-                value={customCount}
-                onChange={(event) => onCustomCountChange(event.target.value)}
+                {...customField}
                 onKeyDown={(event) => event.key === 'Enter' && done()}
               />
             </div>

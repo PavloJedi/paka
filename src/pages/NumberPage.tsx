@@ -6,6 +6,7 @@ import { Glyph } from '../components/Glyph'
 import { DockButton, PrimaryButton } from '../components/PrimaryButton'
 import { RandomizerLayout } from '../components/RandomizerLayout'
 import { ResultCard } from '../components/ResultCard'
+import { useReplaceOnFocus } from '../components/useReplaceOnFocus'
 import { NumberRandomizerError, NumberRandomizerService, numberErrorMessages, parseInt64, parseWholeNumber } from '../services/numberRandomizer'
 import { isStringArray, readJSON, remove, writeJSON } from '../services/storage'
 import {
@@ -33,6 +34,8 @@ export function NumberPage() {
   const [maximumText, setMaximumText] = useObservable(numberMaximum)
   const [selectedCount, setSelectedCount] = useObservable(numberCount)
   const [customCount, setCustomCount] = useObservable(numberCustomCount)
+  const minimumField = useReplaceOnFocus(minimumText, setMinimumText)
+  const maximumField = useReplaceOnFocus(maximumText, setMaximumText)
   const [allowRepetition, setAllowRepetition] = useObservable(numberAllowRepetition)
   const [history, setHistory] = useState<string[][]>(() => readJSON(store, HISTORY_KEY, isHistory) ?? [])
   const [validationMessage, setValidationMessage] = useState<string | null>(null)
@@ -127,8 +130,7 @@ export function NumberPage() {
                 autoCorrect="off"
                 spellCheck={false}
                 enterKeyHint="done"
-                value={minimumText}
-                onChange={(event) => setMinimumText(event.target.value)}
+                {...minimumField}
                 onKeyDown={(event) => event.key === 'Enter' && event.currentTarget.blur()}
               />
               <input
@@ -140,8 +142,7 @@ export function NumberPage() {
                 autoCorrect="off"
                 spellCheck={false}
                 enterKeyHint="done"
-                value={maximumText}
-                onChange={(event) => setMaximumText(event.target.value)}
+                {...maximumField}
                 onKeyDown={(event) => event.key === 'Enter' && event.currentTarget.blur()}
               />
             </div>

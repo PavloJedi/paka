@@ -15,13 +15,13 @@ export function ResultCard({
   placeholder,
   numeric = false,
   scrollsToTopOnNewResults = false,
-  animateAppend = false,
+  animateNew = false,
 }: {
   values: string[]
   placeholder: string
   numeric?: boolean
   scrollsToTopOnNewResults?: boolean
-  animateAppend?: boolean
+  animateNew?: boolean
 }) {
   const scroller = useRef<HTMLDivElement>(null)
 
@@ -30,7 +30,7 @@ export function ResultCard({
   }, [values, scrollsToTopOnNewResults])
 
   const label = values.length === 0 ? placeholder : values.join(', ')
-  const animation = animateAppend ? ' appear' : ''
+  const animation = animateNew ? ' appear' : ''
 
   return (
     <div className="result-scroll" ref={scroller} aria-label={label} role="group">
@@ -49,7 +49,7 @@ export function ResultCard({
         {values.length > 1 && (
           <div className="result-grid">
             {values.map((value, index) => (
-              <div className={`result-tile${animation}`} key={index}>
+              <div className={`result-tile${index === 0 ? animation : ''}`} key={values.length - index}>
                 <FitText text={value} size={28} minimumScale={0.45} wrap className="result-tile-value selectable" />
               </div>
             ))}
